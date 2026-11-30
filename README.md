@@ -11,12 +11,12 @@
 - `assets/icons/bee-interest.png`, `dice.png`, `bars.png`, `palette.png` — 참고 이미지 속 관심 분야 아이콘을 각각 추출한 투명 PNG
 - `assets/icons/person.png`, `email.png`, `instagram.png`, `globe.png` — 참고 이미지 속 연락 아이콘 추출본
 - `assets/icons/honeycomb.svg`, `spark.svg` — 벌집/강조 장식 SVG
-- `contact.vcf` — 차진호 연락처
+- `contact.vcf` — 연락처
 - `robots.txt` — 페이지 크롤링 허용. 색인 제외는 HTML `noindex`가 담당
 
 ## 연락처 공개 전 확인
 
-현재 VCF에는 사용자가 제공한 이름 `차진호`, 전화번호 `010-000-0000`, 이메일 `xxx@naver.com`이 들어 있습니다. 실제 공개용 정보인지 확인한 뒤 배포하세요. GitHub Pages 사이트와 저장소는 공개되며, VCF 파일도 누구나 내려받을 수 있습니다.
+현재 VCF에는 사용자가 제공한 이름 `이름`, 전화번호 `010-000-0000`, 이메일 `xxx@naver.com`이 들어 있습니다. 실제 공개용 정보인지 확인한 뒤 배포하세요. GitHub Pages 사이트와 저장소는 공개되며, VCF 파일도 누구나 내려받을 수 있습니다.
 
 ## SNS 링크 설정
 
@@ -26,7 +26,7 @@
 const SOCIAL_URL = 'https://instagram.com/your-id';
 ```
 
-## Linux Mint에서 미리보기
+## Linux 에서 미리보기
 
 프로젝트 폴더에서 실행합니다.
 
