@@ -1,0 +1,432 @@
+:root {
+  --coral: #d94b2e;
+  --coral-dark: #c9412b;
+  --cream: #fff7ed;
+  --paper: #fffaf4;
+  --peach: #fde8d3;
+  --peach-deep: #f9dfc4;
+  --ink: #302c30;
+  --muted: #6f6260;
+  --honey: #f4b52e;
+  --line: #f8dfc6;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  padding: 0;
+  background: #fff6ec;
+  color: var(--ink);
+  font-family: "Noto Sans KR", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+.page {
+  width: min(100%, 1024px);
+  margin: 0 auto;
+  overflow: hidden;
+  background: #fff6ec;
+  box-shadow: 0 0 50px rgba(99, 57, 36, .08);
+}
+
+/* HERO: height comes from its contents, not a tall fixed mobile viewport. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 28px 42px 48px;
+  color: var(--cream);
+  background:
+    radial-gradient(ellipse at 50% 57%, rgba(255, 151, 103, .20), transparent 48%),
+    linear-gradient(145deg, #d94b2e 0%, #d94b2e 48%, #c9402c 100%);
+  clip-path: ellipse(112% 100% at 50% 0%);
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  bottom: -7px;
+  height: 30px;
+  background: linear-gradient(180deg, rgba(255, 220, 190, .13), transparent);
+  filter: blur(10px);
+}
+.topbar {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  min-height: 40px;
+}
+.wordmark {
+  color: var(--cream);
+  text-decoration: none;
+  font: 32px/1 "Patrick Hand", "Nunito", sans-serif;
+  letter-spacing: .2px;
+}
+.menu-toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  width: 46px;
+  height: 42px;
+  padding: 5px 2px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.menu-toggle span {
+  display: block;
+  width: 40px;
+  height: 4px;
+  background: var(--cream);
+  border-radius: 10px;
+}
+.menu-panel {
+  position: absolute;
+  z-index: 5;
+  top: 48px;
+  right: 0;
+  display: grid;
+  gap: 4px;
+  min-width: 145px;
+  padding: 9px;
+  border: 1px solid rgba(255,255,255,.42);
+  border-radius: 15px;
+  background: rgba(255, 247, 237, .98);
+  box-shadow: 0 12px 28px rgba(77, 31, 22, .2);
+  text-align: left;
+}
+.menu-panel[hidden] { display: none; }
+.menu-panel a {
+  padding: 9px 11px;
+  color: var(--ink);
+  text-decoration: none;
+  font: 800 14px "Nunito", sans-serif;
+  border-radius: 9px;
+}
+.menu-panel a:hover { background: #fce5d0; }
+.hero-art {
+  position: relative;
+  width: min(420px, 100%);
+  height: clamp(150px, 18vw, 190px);
+  margin: 4px auto 0;
+}
+.hero-bee {
+  position: absolute;
+  z-index: 2;
+  top: 1px;
+  left: 39%;
+  width: clamp(150px, 19.5vw, 200px);
+  height: auto;
+  display: block;
+  object-fit: contain;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 3px 2px rgba(70, 38, 26, .10));
+  animation: bee-hover 4.8s ease-in-out infinite;
+}
+.flight-path {
+  position: absolute;
+  z-index: 1;
+  top: 47px;
+  left: 50%;
+  width: clamp(190px, 28vw, 290px);
+  height: auto;
+  overflow: visible;
+}
+.flight-path path {
+  fill: none;
+  stroke: #251f20;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-dasharray: 2.2 7.8;
+  animation: flight-dash 18s linear infinite;
+}
+.hero h1 {
+  margin: 0;
+  color: var(--cream);
+  font: 900 clamp(43px, 6.5vw, 66px)/1.02 "Nunito", sans-serif;
+  letter-spacing: -.035em;
+}
+.tagline {
+  margin: 12px 0 19px;
+  color: #ffe8d8;
+  font: 600 clamp(17px, 2.7vw, 29px)/1.2 "Patrick Hand", "Nunito", sans-serif;
+  letter-spacing: .1px;
+}
+.hero-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 318px;
+  min-height: 62px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--cream);
+  text-decoration: none;
+  font: 800 clamp(16px, 2.2vw, 24px) "Nunito", sans-serif;
+  box-shadow: 0 4px 12px rgba(113, 44, 27, .08);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.hero-button:hover { transform: translateY(-3px); box-shadow: 0 9px 19px rgba(113,44,27,.17); }
+
+/* Main ivory panel */
+.main-panel {
+  position: relative;
+  z-index: 2;
+  width: calc(100% - 54px);
+  margin: 13px auto 22px;
+  padding: 25px 39px 32px;
+  border: 1px solid rgba(255,255,255,.94);
+  border-radius: 43px;
+  background:
+    radial-gradient(ellipse at 50% 24%, rgba(255,255,255,.88), transparent 64%),
+    #fff8ef;
+  box-shadow: 0 8px 25px rgba(117, 73, 48, .06), inset 0 1px 0 rgba(255,255,255,.8);
+}
+.intro-block { text-align: center; }
+.intro-block h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  margin: 0 0 9px;
+  color: var(--ink);
+  font: 900 clamp(36px, 5.5vw, 58px)/1.12 "Nunito", sans-serif;
+  letter-spacing: -.04em;
+}
+.spark-icon { width: clamp(27px, 4vw, 43px); height: auto; vertical-align: middle; }
+.intro-block p {
+  margin: 0;
+  color: #393236;
+  font-size: clamp(15px, 2.35vw, 26px);
+  font-weight: 500;
+  line-height: 1.62;
+  word-break: keep-all;
+}
+.section-divider {
+  height: 3px;
+  margin: 19px 0 26px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #ffe5c9, #f9dfc4 55%, #ffe5c9);
+}
+.interests-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 0 0 18px 1px;
+}
+.honeycomb-icon { width: clamp(46px, 5.8vw, 59px); height: auto; flex: 0 0 auto; }
+.interests-heading h2 {
+  margin: 0;
+  color: var(--ink);
+  font: 900 clamp(27px, 4.1vw, 43px)/1.1 "Nunito", sans-serif;
+  letter-spacing: -.035em;
+}
+.interest-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px 16px;
+}
+.interest-card {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 110px;
+  padding: 12px 13px;
+  border-radius: 23px;
+  background: linear-gradient(110deg, #fde9d5, #fce5ce);
+}
+.interest-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 clamp(57px, 8vw, 91px);
+  height: 82px;
+  margin-right: clamp(7px, 1.1vw, 13px);
+}
+.interest-bee {
+  display: block;
+  width: clamp(53px, 7.2vw, 79px);
+  height: auto;
+  object-fit: contain;
+}
+.interest-icon {
+  display: block;
+  width: clamp(55px, 7vw, 78px);
+  height: clamp(55px, 7vw, 78px);
+  object-fit: contain;
+}
+.interest-copy { min-width: 0; }
+.interest-copy h3 {
+  margin: 0 0 4px;
+  color: #302c30;
+  font: 800 clamp(12px, 2.65vw, 29px)/1.18 "Nunito", "Noto Sans KR", sans-serif;
+  letter-spacing: -.035em;
+  white-space: nowrap;
+}
+.interest-copy p {
+  margin: 0;
+  color: #554b49;
+  font-size: clamp(10px, 1.85vw, 21px);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* Contact panel */
+.contact-panel {
+  width: calc(100% - 54px);
+  margin: 0 auto 0;
+  padding: 34px 42px 29px;
+  border-radius: 56px 56px 20px 20px;
+  color: var(--cream);
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 137, 88, .19), transparent 56%),
+    linear-gradient(145deg, #d84b2e, #d4452d 66%, #d94b2e);
+}
+.contact-panel h2 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 0 0 7px;
+  color: var(--cream);
+  font: 900 clamp(32px, 5vw, 52px)/1.15 "Patrick Hand", "Nunito", sans-serif;
+  letter-spacing: .01em;
+}
+.contact-intro {
+  margin: 0 0 20px;
+  color: #ffeadb;
+  font-size: clamp(14px, 2.2vw, 24px);
+  font-weight: 500;
+}
+.save-contact {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  width: min(100%, 620px);
+  min-height: 88px;
+  margin: 0 auto 17px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--cream);
+  text-decoration: none;
+  box-shadow: 0 5px 15px rgba(108, 42, 25, .08);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.save-contact:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(108,42,25,.18); }
+.save-icon { width: 52px; height: 58px; flex: 0 0 auto; }
+.save-label { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; }
+.save-label strong { font: 900 clamp(18px, 2.7vw, 29px)/1.15 "Nunito", sans-serif; }
+.save-label small { color: #82736c; font-size: clamp(12px, 1.8vw, 19px); }
+.contact-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  width: min(100%, 620px);
+  margin: 0 auto;
+}
+.action-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 65px;
+  padding: 9px 12px;
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--cream);
+  text-decoration: none;
+  font: 800 clamp(13px, 2vw, 21px) "Nunito", sans-serif;
+  transition: transform .2s ease, background .2s ease;
+}
+.action-pill:hover { transform: translateY(-2px); background: #fffdf9; }
+.action-icon { display: block; width: clamp(24px, 3.5vw, 39px); height: clamp(24px, 3.5vw, 39px); object-fit: contain; flex: 0 0 auto; }
+.action-pill.is-disabled { cursor: not-allowed; opacity: .72; }
+.action-pill.is-disabled:hover { transform: none; }
+.bee-footer-line {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  margin: 21px auto 0;
+}
+.bee-footer-line span { height: 1px; flex: 1 1 auto; background: rgba(255, 239, 223, .8); }
+.bee-footer-line p {
+  margin: 0;
+  color: #ffe6d6;
+  white-space: nowrap;
+  font: 400 clamp(17px, 2.7vw, 28px)/1.1 "Patrick Hand", sans-serif;
+}
+.site-footer {
+  padding: 13px 10px 18px;
+  color: #aa8f7f;
+  text-align: center;
+  font: 800 9px "Nunito", sans-serif;
+  letter-spacing: .16em;
+}
+
+@keyframes bee-hover {
+  0%, 100% { transform: translate(-50%, 0) rotate(-1.5deg); }
+  50% { transform: translate(-50%, -7px) rotate(1.5deg); }
+}
+@keyframes flight-dash { to { stroke-dashoffset: -100; } }
+
+@media (max-width: 680px) {
+  .hero { padding: 17px 21px 40px; }
+  .wordmark { font-size: 27px; }
+  .menu-toggle { width: 40px; height: 36px; gap: 6px; }
+  .menu-toggle span { width: 34px; height: 3.5px; }
+  .hero-art { height: 145px; margin-top: 2px; }
+  .hero-bee { width: 152px; }
+  .flight-path { width: 205px; top: 39px; }
+  .tagline { margin: 9px 0 16px; }
+  .hero-button { min-width: 0; min-height: 50px; padding: 10px 24px; }
+  .main-panel { width: calc(100% - 22px); margin-top: 8px; padding: 23px 19px 24px; border-radius: 29px; }
+  .intro-block h2 { margin-bottom: 8px; }
+  .intro-block p { line-height: 1.58; }
+  .desktop-break { display: none; }
+  .section-divider { margin: 17px 0 20px; height: 2px; }
+  .interests-heading { gap: 10px; margin-bottom: 14px; }
+  .honeycomb-icon { width: 40px; }
+  .interests-heading h2 { font-size: clamp(25px, 6.5vw, 30px); }
+  .interest-grid { gap: 10px; }
+  .interest-card { min-height: 94px; padding: 9px 7px; border-radius: 18px; }
+  .interest-art { flex-basis: 43px; height: 62px; margin-right: 6px; }
+  .interest-bee, .interest-icon { width: 45px; height: 45px; object-fit: contain; }
+  .interest-copy h3 { font-size: 11px; margin-bottom: 4px; }
+  .interest-copy p { font-size: 10px; }
+  .contact-panel { width: calc(100% - 22px); padding: 27px 17px 24px; border-radius: 39px 39px 17px 17px; }
+  .contact-intro { margin-bottom: 16px; }
+  .save-contact { min-height: 68px; gap: 14px; margin-bottom: 13px; padding: 9px 12px; }
+  .save-icon { width: 39px; height: 45px; }
+  .contact-actions { gap: 8px; }
+  .action-pill { min-height: 51px; gap: 6px; padding: 7px 6px; font-size: 12px; }
+  .action-icon { width: 23px; height: 23px; }
+  .bee-footer-line { gap: 10px; margin-top: 18px; }
+  .bee-footer-line p { font-size: 18px; }
+}
+@media (max-width: 350px) {
+  .interest-card { flex-direction: column; justify-content: center; text-align: center; min-height: 115px; }
+  .interest-art { flex: 0 0 45px; height: 45px; margin: 0 0 3px; }
+  .interest-bee, .interest-icon { width: 42px; height: 42px; }
+  .interest-copy h3 { font-size: 11px; }
+  .interest-copy p { font-size: 9px; }
+  .contact-actions { gap: 5px; }
+  .action-pill { flex-direction: column; gap: 2px; min-height: 58px; font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

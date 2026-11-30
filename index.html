@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#C9472F">
+  <meta name="description" content="Cha-Jinho의 Little World. Curious Mind, Creative Life.">
+  <!-- 검색 결과에 노출되지 않도록 검색엔진에 색인 제외를 요청합니다. -->
+  <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+  <meta name="googlebot" content="noindex, nofollow, noarchive, noimageindex">
+  <title>Cha-Jinho | Little World</title>
+  <link rel="icon" href="assets/bee.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Patrick+Hand&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page" id="top">
+    <header class="hero">
+      <nav class="topbar" aria-label="주요 메뉴">
+        <a class="wordmark" href="#top">Little World</a>
+        <button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-menu">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="menu-panel" id="site-menu" hidden>
+          <a href="#about">About</a>
+          <a href="#interests">Interests</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+
+      <div class="hero-art" aria-label="명함에 그려진 꿀벌">
+        <svg class="flight-path" viewBox="0 0 260 110" aria-hidden="true">
+          <path d="M3 62 C30 86 67 79 72 51 C77 25 98 16 111 34 C126 55 110 80 91 68 C73 57 83 34 107 29 C133 23 145 49 159 62 C181 82 211 67 240 31" />
+        </svg>
+        <img class="hero-bee" src="assets/bee.png" alt="노란색과 검은색 줄무늬, 흰 날개를 가진 꿀벌">
+      </div>
+
+      <h1>Cha-Jinho</h1>
+      <p class="tagline">Curious Mind, Creative Life.</p>
+      <a class="hero-button" href="#about">Get to Know Me <span aria-hidden="true">↓</span></a>
+    </header>
+
+    <main>
+      <section class="main-panel" id="about" aria-labelledby="hello-title">
+        <div class="intro-block">
+          <h2 id="hello-title">Hello! <img src="assets/icons/spark.svg" alt="" class="spark-icon"></h2>
+          <p>새로운 것을 탐구하고, 흥미로운 아이디어를<br class="desktop-break"> 직접 만들어 보는 것을 좋아합니다.</p>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <div class="interests-heading" id="interests">
+          <img src="assets/icons/honeycomb.svg" alt="" class="honeycomb-icon">
+          <h2>My Interests</h2>
+        </div>
+
+        <div class="interest-grid">
+          <article class="interest-card">
+            <div class="interest-art"><img src="assets/icons/bee-interest.png" alt="" class="interest-bee"></div>
+            <div class="interest-copy">
+              <h3>Nature &amp; Bees</h3>
+              <p>바이오블리츠 · 도시 양봉</p>
+            </div>
+          </article>
+          <article class="interest-card">
+            <div class="interest-art"><img src="assets/icons/dice.png" alt="" class="interest-icon"></div>
+            <div class="interest-copy">
+              <h3>Board Games</h3>
+              <p>보드게임 · 게임 설계</p>
+            </div>
+          </article>
+          <article class="interest-card">
+            <div class="interest-art"><img src="assets/icons/bars.png" alt="" class="interest-icon"></div>
+            <div class="interest-copy">
+              <h3>Technology</h3>
+              <p>데이터 분석</p>
+            </div>
+          </article>
+          <article class="interest-card">
+            <div class="interest-art"><img src="assets/icons/palette.png" alt="" class="interest-icon"></div>
+            <div class="interest-copy">
+              <h3>Creative Things</h3>
+              <p>창작 · DIY</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="contact-panel" id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Let’s Connect! <img src="assets/icons/spark.svg" alt="" class="spark-icon"></h2>
+        <p class="contact-intro">새로운 만남과 즐거운 이야기를 환영합니다.</p>
+
+        <a class="save-contact" href="contact.vcf" download="Cha-Jinho.vcf" rel="nofollow">
+          <img src="assets/icons/person.png" alt="" class="save-icon">
+          <span class="save-label"><strong>Save My Contact</strong><small>연락처 저장하기 (vCard)</small></span>
+        </a>
+
+        <div class="contact-actions">
+          <a class="action-pill" href="mailto:xxx@naver.com">
+            <img src="assets/icons/email.png" alt="" class="action-icon">
+            <span>Email</span>
+          </a>
+          <a class="action-pill social-link is-disabled" id="social-link" href="#" aria-disabled="true" title="SNS 주소를 아직 등록하지 않았습니다.">
+            <img src="assets/icons/instagram.png" alt="" class="action-icon">
+            <span>Social</span>
+          </a>
+          <a class="action-pill" href="#top">
+            <img src="assets/icons/globe.png" alt="" class="action-icon">
+            <span>Website</span>
+          </a>
+        </div>
+
+        <div class="bee-footer-line"><span></span><p>Follow the little bee ♡</p><span></span></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">A LITTLE WORLD OF CURIOSITY</footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
